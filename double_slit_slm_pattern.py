@@ -7,7 +7,7 @@ def display_double_slit_with_keyboard_control(screen_id):
     # Get the size and position of the specified screen
     screen = screeninfo.get_monitors()[screen_id]
     width, height = screen.width, screen.height
-
+    print(f"Screen {screen_id}: width={width}, height={height}, x={screen.x}, y={screen.y}")
     # Initial position: center between the two slits
     x_offset, y_offset = 852, height // 2  # You may adjust these values as needed
 
