@@ -103,5 +103,5 @@ def display_double_slit_with_keyboard_control(screen_id):
 
 
 if __name__ == "__main__":
-    screen_id = 0  # Change this if you have multiple monitors
+    screen_id = 1  # Change this if you have multiple monitors
     display_double_slit_with_keyboard_control(screen_id)

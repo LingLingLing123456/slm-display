@@ -20,7 +20,7 @@ def display_image_with_keyboard_control(screen_id, image_path, circular_wrapping
 
     # Load the image
     # original_image = cv2.imread(image_path, cv2.IMREAD_COLOR)
-    x_offset, y_offset = 819, 439  # Dynamically calculate based on screen size
+    x_offset, y_offset = 982, 512  # Dynamically calculate based on screen size
 
     # Get original image dimensions
     original_image = repeat_image(
@@ -33,7 +33,7 @@ def display_image_with_keyboard_control(screen_id, image_path, circular_wrapping
     # Initial center position (dynamically set to screen center)
 
     # Initial deltas[delta_index]
-    deltas = [0.7, 1, 1.4]
+    deltas = [ 1, 2, 3, 4, 5, 6, 7]
     delta_index = 2
 
     # Flip state flags
@@ -60,7 +60,7 @@ def display_image_with_keyboard_control(screen_id, image_path, circular_wrapping
             )
         else:
             canvas = (
-                np.ones((height, width, 3), dtype=np.uint8) * 180
+                np.ones((height, width, 3), dtype=np.uint8) * 25
             )  # Gray background
 
         # Optional: Print the current position, size, and flip status for debugging
@@ -129,13 +129,16 @@ def display_image_with_keyboard_control(screen_id, image_path, circular_wrapping
 
 
 if __name__ == "__main__":
-    screen_id = 0
+    screen_id = 1
 
     # Replace with your actual image path
     # image_path = "./optical_interpolation_pattern/symmetric_phase_pattern.png" # cifar nn
-    # image_path = "./optical_interpolation_pattern/zero_insertion/remapped_mask_v3.png" # cifar zero insertion
-    # image_path = "./optical_interpolation_pattern/imagenet_nn/remapped_mask.png" # imagenet nn
-    image_path = "./optical_interpolation_pattern/imagenet_zero_insertion/remapped_mask.png"  # imagenet zero insertion
-
+    #image_path = "./zero_insertion/remapped_mask_v3.png" # cifar zero insertion
+    # image_path = "./imagenet_nn/remapped_mask.png" # imagenet nn
+    image_path = "./imagenet_zero_insertion/remapped_mask.png"  # imagenet zero insertion
+    #image_path = "C:/Users/yabyh/myPythonProject/SuperResolution/0.png"
+    #image_path = "C:/Users/yabyh/myPythonProject/SuperResolution/test_rainbow_normal.png"
+    #image_path = "C:/Users/yabyh/myPythonProject/SuperResolution/test4.png"
+    
     # Set circular_wrapping to True to enable wrapping
     display_image_with_keyboard_control(screen_id, image_path, circular_wrapping=True)

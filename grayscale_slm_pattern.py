@@ -68,7 +68,7 @@ def display_image_with_keyboard_control(screen_id=0):
     min_half_side = 5  # Minimum half side length to prevent inversion
 
     # Define grayscale adjustment step and limits
-    grayscale_step = 1
+    grayscale_step = 3
     max_grayscale = 255
     min_grayscale = 0
 
@@ -145,11 +145,13 @@ def display_image_with_keyboard_control(screen_id=0):
             calibrate_reflective_slm_value = min(
                 max_grayscale, calibrate_reflective_slm_value + grayscale_step
             )
+            print(f"Grayscale Value: {calibrate_reflective_slm_value}")
         elif key == ord("g"):
             # Decrease grayscale value
             calibrate_reflective_slm_value = max(
                 min_grayscale, calibrate_reflective_slm_value - grayscale_step
             )
+            print(f"Grayscale Value: {calibrate_reflective_slm_value}")
         # Handle key presses for resizing
         elif key == ord("=") or key == ord("+"):
             half_side += size_step // 2
@@ -172,4 +174,4 @@ def display_image_with_keyboard_control(screen_id=0):
 
 if __name__ == "__main__":
     # Specify the monitor index (0 for primary monitor)
-    display_image_with_keyboard_control(screen_id=0)
+    display_image_with_keyboard_control(screen_id=1)

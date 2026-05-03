@@ -1,0 +1,12 @@
+__MACOSX
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+*.png
+*.jpg
+*.pt
+*.zip
+imagenet_nn
+imagenet_zero_insertion
+zero_insertion

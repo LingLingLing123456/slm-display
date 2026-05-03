@@ -9,17 +9,30 @@ def display_image_with_keyboard_control(screen_id):
     width, height = screen.width, screen.height
 
     # Initial position and radius of the circle
-    x_offset, y_offset = 812, 512  # Start at the center of the screen
+    x_offset, y_offset = 964, 451  # Start at the center of the screen
     radius = 50  # Initial radius of the circle
 
     window_name = "projector"
     cv2.namedWindow(window_name, cv2.WINDOW_NORMAL)
-    cv2.moveWindow(window_name, screen.x - 1, screen.y - 1)
+
+    # Create initial canvas
+    canvas = np.ones((height, width, 3), dtype=np.uint8) * 179
+    cv2.circle(canvas, (x_offset, y_offset), radius, (255, 255, 255), -1)
+
+    # MUST show the window first before moving it
+    cv2.imshow(window_name, canvas)
+    cv2.waitKey(1)  # Give time for window to be created
+
+    # Now move the window to the second screen
+    cv2.moveWindow(window_name, screen.x, screen.y)
+    cv2.waitKey(1)  # Give time for window to move
+
+    # Then set fullscreen
     cv2.setWindowProperty(window_name, cv2.WND_PROP_FULLSCREEN, cv2.WINDOW_FULLSCREEN)
 
     while True:
         # Create a blank canvas
-        canvas = np.ones((height, width, 3), dtype=np.uint8) * 180
+        canvas = np.ones((height, width, 3), dtype=np.uint8) * 179
 
         # Draw the circle at the current position
         cv2.circle(canvas, (x_offset, y_offset), radius, (255, 255, 255), -1)
@@ -59,5 +72,5 @@ def display_image_with_keyboard_control(screen_id):
 
 
 if __name__ == "__main__":
-    screen_id = 0
+    screen_id = 1
     display_image_with_keyboard_control(screen_id)

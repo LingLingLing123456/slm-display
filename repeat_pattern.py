@@ -28,7 +28,7 @@ def repeat_image(
         None
     """
     # Load the image
-    image = Image.open(image_path)  # Convert to grayscale
+    image = Image.open(image_path).convert('L')  # Convert to grayscale
 
     # Convert image to a NumPy array
     image_array = np.array(image)
